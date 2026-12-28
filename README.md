@@ -2,7 +2,7 @@
 
 A sanitized configuration template, setup guide, and resumable file-transfer helper for connecting MCP clients (such as Google Antigravity) to Google Colab's hosted remote MCP endpoint (`https://colaboratory.googleapis.com/mcp`).
 
-> **Note**: This repository does **not** redistribute any proprietary Google server binary or personal credentials. It provides a clean configuration template, workflow practices verified on multi-hour Tesla T4 runs, a generic resumable transfer script, and constructive product feedback for the Google Colab & Antigravity teams.
+> **Note**: This repository does **not** redistribute any proprietary Google server binary or personal credentials. It provides a clean configuration template, workflow practices verified on multi-hour Tesla T4 runs, and a generic resumable transfer script.
 
 ---
 
@@ -56,18 +56,10 @@ A sanitized configuration template, setup guide, and resumable file-transfer hel
 
 ---
 
-## 3. Product Feedback & Feature Requests
-
-- See [`GOOGLE_FEEDBACK.md`](./GOOGLE_FEEDBACK.md) for a structured bilingual (EN/ZH) technical feedback report covering official Antigravity integration and long-run reliability improvements.
-- See [`OUTREACH_TEMPLATES.md`](./OUTREACH_TEMPLATES.md) for concise templates to share this feedback via X/Twitter DM, email, or Antigravity's in-app feedback form.
-
----
-
 ## 中文简要说明
 
-本仓库提供连接 Google Colab 远程 MCP 端点（`https://colaboratory.googleapis.com/mcp`）的**脱敏配置模板**、**长时 GPU 训练防断联经验**、**断点续传脚本**以及**给 Google Colab / Antigravity 团队的功能与稳定性建议**：
+本仓库提供连接 Google Colab 远程 MCP 端点（`https://colaboratory.googleapis.com/mcp`）的**脱敏配置模板**、**长时 GPU 训练防断联经验**与**断点续传脚本**：
 
 1. 复制 `mcp_config.example.json` 并在本地填入你自己在 Google Cloud Console 创建的 OAuth `clientId` 与 `clientSecret`（切勿提交到仓库）。
 2. 长训练任务建议通过 `nohup` 挂后台运行，每 8 分钟做一次轻量心跳查询（`ps` / `nvidia-smi` / 日志尾行）。
 3. 权重与结果包下载建议使用 `scripts/colab_transfer.py` 走 2 MiB `Range` 断点续传并校验 SHA-256。
-4. 详细技术反馈见 [`GOOGLE_FEEDBACK.md`](./GOOGLE_FEEDBACK.md)。
