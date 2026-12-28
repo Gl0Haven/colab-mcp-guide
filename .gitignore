@@ -1,0 +1,15 @@
+# Never commit local credentials, tokens, or model artifacts
+mcp_config.json
+*oauth*
+*client_secret*
+*.token
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.zip
+*.part
